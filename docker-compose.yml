@@ -1,0 +1,30 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      PORT: "8000"
+      SECURE_SSL_REDIRECT: "False"
+    volumes:
+      - backend_media:/app/media
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./avisena-col-next
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_media:
+
+  

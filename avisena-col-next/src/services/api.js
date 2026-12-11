@@ -18,8 +18,9 @@ export function getApiBaseUrl() {
       throw new Error('NEXT_PUBLIC_API_URL debe ser una URL vÃ¡lida.');
     }
 
-    if (process.env.NODE_ENV === 'production' && parsed.protocol !== 'https:') {
-      throw new Error('NEXT_PUBLIC_API_URL debe usar HTTPS en producciÃ³n.');
+    const isLocalHost = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+    if (process.env.NODE_ENV === 'production' && parsed.protocol !== 'https:' && !isLocalHost) {
+      throw new Error('NEXT_PUBLIC_API_URL debe usar HTTPS en producción.');
     }
 
     if (
